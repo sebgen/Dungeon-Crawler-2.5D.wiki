@@ -2,6 +2,10 @@ Welcome to the Dungeon-Crawler-2.5D wiki!
 
 <br>
 
+[Scripting documentation](https://github.com/sebgen/Dungeon-Crawler-2.5D/wiki/Scripting)
+
+<br>
+
 # How to build
 
 ## Windows
