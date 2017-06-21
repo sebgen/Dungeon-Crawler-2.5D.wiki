@@ -25,13 +25,13 @@
 ## Printing
 	print("Hello, World!");
    
- 
+<br>
   
 # ChaiScript engine bindings
    
    TODO: List all types and functions
    
-   
+<br>
 
 # ScriptComponents
 ## Making a class:
