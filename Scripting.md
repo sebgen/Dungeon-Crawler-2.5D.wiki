@@ -62,7 +62,7 @@
 - Accessing the ScriptComponent of the belonging ChaiSCript class instances
 	var myScriptComp = this.GetScriptComponent();
    
-   
+ <br>  
 
 # Examples
    
