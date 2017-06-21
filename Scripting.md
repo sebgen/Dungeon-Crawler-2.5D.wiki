@@ -1,5 +1,11 @@
 # ChaiScript
 
+This Project is using [ChaiScript](http://chaiscript.com/).
+
+Documentation can be found [here](https://github.com/ChaiScript/ChaiScript/blob/develop/cheatsheet.md).
+
+<br>
+
 ## Making Classes
 	class ClassName
 	{
