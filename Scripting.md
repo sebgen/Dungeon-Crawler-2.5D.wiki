@@ -43,7 +43,7 @@ Documentation can be found [here](https://github.com/ChaiScript/ChaiScript/blob/
 
 A ScriptComponent is a component that you can attach to an Actor in order to add functionality through scripts. Each ScriptComponent can have one script class that it will automatically create an instance of. You can access this object from code and script by calling: `scriptComp.GetScriptObject()`.
 When the game starts or the component is added during gameplay, `OnStart()` will be called.
-Each tick, `OnTick(deltatime)` will be called. See example below:
+Each frame `OnTick(deltatime)` will be called. See example below:
 
 ## Making a class:
 	class TestClass
