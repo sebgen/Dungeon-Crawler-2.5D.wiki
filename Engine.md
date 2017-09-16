@@ -1,3 +1,13 @@
+# GameEngine
+
+The GameEngine class is the core of the game engine.
+It has a World, containing Actors.
+In `void GameEngine::TickEngine()` it ticks the whole world, reads input, updates managers, randers UI and world, and more.
+
+The GameEngine can be accessed from the global variable GGameEngine.
+
+<br>
+
 # Object pointers
 
 You normally don't want to use raw pointers to reference objects that might get deleted from somewhere else, while you are still referencing it.
