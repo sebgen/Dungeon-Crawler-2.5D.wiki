@@ -63,7 +63,7 @@ Each frame `OnTick(deltatime)` will be called. See example below:
 		}
 	}
 	
-## Creating a ScriptComponent in C++:
+## Creating a ScriptComponent in ChaiScript:
 	var actorTest = CreateActor();
 	var scriptTest = CreateScriptComponent();
 	scriptTest.SetScriptClass("TestClass");
@@ -74,6 +74,47 @@ Each frame `OnTick(deltatime)` will be called. See example below:
 	var myScriptComp = this.GetScriptComponent();
    
  <br>  
+
+# Widgets
+
+Widgets are classes that contain UI elements to be rendered.
+Since ChaiScript doesn't support inheritance from C++ out of the box, you cannot create subcasses of Widgets in ChaiScript, but you can create a class and assign it to a specific widget.
+- Call CreateScriptComponent("ScriptClassName") to create a Widget using the specified script class. Note that the script containing "ScriptClassName" must have been loaded by the ScriptManager. Call GetGameEngine()->GetScriptManager()->RegisterScript("FilePath") to load a script.
+- CreateContent() will be called in script when the Widget is created. Here you can add child-widgets to set up your GUI.
+- OnTick() will be called each frame. Here you can do animation, and more.
+- call this.GetWidget() to get the Widget instance the script class belongs to.
+
+## Creating a Widget script
+
+	class TestWidget
+	{
+		var colWidget;
+		var txtWidget;
+		def TestWidget()
+		{
+			print("Creating TestWidget");
+		}
+		
+		def CreateContent()
+		{
+			this.colWidget = CreateImageWidget();
+			this.colWidget.SetPosition(0.0f, 0.0f);
+			this.colWidget.SetSize(1.0f, 0.12f);
+			this.colWidget.SetColour(Colour(0.0f, 0.0f, 1.0f, 0.3f));
+			this.GetWidget().AddChildWidget(this.colWidget);
+		}
+		
+		def OnTick(deltatime)
+		{
+		}
+	}
+
+## Creating a Widget using a script class
+
+	var scriptWidget = CreateScriptWidget("TestWidget");
+	GetGameEngine().GetWidgetManager().AddWidget(scriptWidget);
+
+ <br> 
 
 # Examples
    
