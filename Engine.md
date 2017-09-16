@@ -1,13 +1,18 @@
 # Object pointers
 
 You normally don't want to use raw pointers to reference objects that might get deleted from somewhere else, while you are still referencing it.
-You can safely use the smart pointer classes offered by the standard library. However, the Engine also has a simple ObjPtr<T> class that you can use.
-ObjPtr is a container for pointers to instances of Object of subclasses of Object (the base class of Actors, Components, etc.). This is a simple smartpointer that can be used when an Object does not have one single owner, and it's also safe to use to reference Actors and Components.
+You can safely use the smart pointer classes offered by the standard library. However, the Engine also has a simple ObjectPtr<T> class that you can use.
+ObjectPtr is a container for pointers to instances of Object of subclasses of Object (the base class of Actors, Components, etc.). This is a simple smartpointer that can be used when an Object does not have one single owner, and it's also safe to use to reference Actors and Components.
 ## Features:
-- When an Object is destroyed, all ObjPtr instances referencing it will return null. This will be the case, even when the Object is destroyed by calling destroy(rawPtr);
-- ObjPtr<T> is a shared pointer. When no ObjPtr instances are referencing an Object, the Object will be destroyed.
+- When an Object is destroyed, all ObjectPtr instances referencing it will return null. This will be the case, even when the Object is destroyed by calling destroy(rawPtr);
+- ObjectPtr<T> is a shared pointer. When no ObjectPtr instances are referencing an Object, the Object will be destroyed.
 TODO: WE NEED TO MAKE A WEAKPTR TOO!!!
 
+## Usage
+- Creating an empty ObjectPtr: `ObjectPtr<Actor> myActorPtr;`
+- Assigning from a raw pointer: `ObjectPtr<Actor> myActorPtr = myRawPointer;`
+- Nullcheck: `if(myActorPtr == nullptr)`
+- Getting the raw pointer: `myActorPtr.Get()`
 
 <br>
 
